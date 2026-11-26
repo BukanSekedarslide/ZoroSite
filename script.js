@@ -123,9 +123,8 @@ const dialog = document.querySelector("#product-dialog");
 let activeCategory = "Semua";
 let cart = loadCart();
 let toastTimer;
-const checkoutButton = document.querySelector("#checkout-button");
-let trakteerUrl = checkoutButton.href;
 let latestOrderSummary = "";
+let latestOrderReference = "";
 
 function loadCart() {
   try {
@@ -361,8 +360,8 @@ function createOrderSummary(reference) {
     "Halo, saya ingin pesan website dari ZoroSite.",
     `Kode pesanan: ${reference}`,
     ...lines,
-    `Total yang akan saya dukung: ${rupiah.format(total)}`,
-    "Mohon cocokkan kode ini dengan pesanan saya.",
+    `Total pembayaran: ${rupiah.format(total)}`,
+    "Mohon cocokkan kode ini dengan pembayaran saya.",
   ].join("\n");
 }
 
@@ -373,43 +372,24 @@ function createOrderReference() {
 
 async function copyOrderSummary() {
   try {
-    if (!latestOrderSummary) latestOrderSummary = createOrderSummary(createOrderReference());
+    if (!latestOrderSummary) {
+      latestOrderReference = createOrderReference();
+      latestOrderSummary = createOrderSummary(latestOrderReference);
+    }
     await navigator.clipboard.writeText(latestOrderSummary);
+    paymentStatus.textContent = `Kode pesanan ${latestOrderReference}. Sertakan kode ini saat mengonfirmasi transfer DANA.`;
     showToast("Detail pesanan dan kode berhasil disalin.");
   } catch {
+    if (latestOrderReference) {
+      paymentStatus.textContent = `Kode pesanan ${latestOrderReference}. Salin detail pesanan secara manual untuk konfirmasi transfer DANA.`;
+    }
     showToast("Gagal menyalin. Coba lagi atau salin detail secara manual.");
   }
 }
 
 const paymentStatus = document.querySelector("#payment-status");
 
-async function initializeTrakteer() {
-  try {
-    const response = await fetch("/api/config");
-    if (!response.ok) throw new Error("Konfigurasi Trakteer tidak dapat dimuat.");
-    const config = await response.json();
-    if (config.trakteerUrl) {
-      trakteerUrl = config.trakteerUrl;
-      checkoutButton.href = trakteerUrl;
-    }
-
-    paymentStatus.textContent = "Pembayaran dilakukan melalui Trakteer dan pesanan dicocokkan manual.";
-  } catch {
-    paymentStatus.textContent = "Tautan Trakteer siap. Pembayaran dan pencocokan pesanan dilakukan manual.";
-  }
-}
-
-checkoutButton.addEventListener("click", () => {
-  if (!trakteerUrl || !Object.keys(cart).length) return;
-
-  const reference = createOrderReference();
-  latestOrderSummary = createOrderSummary(reference);
-  paymentStatus.textContent = `Kode pesanan ${reference}. Salin detail dan cantumkan kode saat memberi dukungan.`;
-  copyOrderSummary();
-});
-
 document.querySelector("#copy-order").addEventListener("click", copyOrderSummary);
 
 renderProducts();
 updateCart();
-initializeTrakteer();

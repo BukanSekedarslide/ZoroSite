@@ -204,21 +204,19 @@
         <div class="cart-total"><span>Total pilihan</span><strong id="cart-total">Rp0</strong></div>
         <div class="checkout-form">
           <p class="manual-payment-note">
-            Pilih OVO, DANA, atau GoPay di halaman Trakteer. Masukkan nominal sesuai total dan cantumkan kode
-            pesanan di pesan agar pesanan bisa dicocokkan manual.
+            Pembayaran hanya melalui DANA. Pindai QR berikut di aplikasi DANA dan transfer sesuai total pesanan.
           </p>
-          <div class="payment-methods" aria-label="Metode pembayaran melalui Trakteer">
-            <span class="payment-method payment-ovo">OVO</span>
-            <span class="payment-method payment-dana">DANA</span>
-            <span class="payment-method payment-gopay">GoPay</span>
-          </div>
-          <a class="button button-dark checkout-button" id="checkout-button" href="https://trakteer.id/roronoa_yan" target="_blank" rel="noopener noreferrer">
-            <span>Lanjut ke Trakteer</span><span>↗</span>
-          </a>
-          <p class="payment-status" id="payment-status" role="status">Pembayaran dilakukan melalui Trakteer dan pesanan dicocokkan manual.</p>
+          <details class="dana-qr-details">
+            <summary>Tampilkan QR DANA</summary>
+            <a class="dana-qr-link" href="assets/dana-qr.png" target="_blank" rel="noopener noreferrer" aria-label="Buka QR pembayaran DANA ukuran penuh">
+              <img class="dana-qr" src="assets/dana-qr.png" alt="QR pembayaran DANA. Pindai dengan aplikasi DANA untuk melakukan transfer." />
+            </a>
+          </details>
+          <p class="payment-status" id="payment-status" role="status">
+            Pembayaran tidak terverifikasi otomatis. Salin detail pesanan dan sertakan kode saat mengonfirmasi transfer.
+          </p>
+          <button class="button button-dark copy-order" id="copy-order" type="button">Buat kode &amp; salin detail pesanan</button>
         </div>
-        <p>Salin detail agar kode pesanan dan nominal mudah dicantumkan.</p>
-        <button class="button button-dark copy-order" id="copy-order" type="button">Salin detail pesanan</button>
       </div>
     </aside>
 

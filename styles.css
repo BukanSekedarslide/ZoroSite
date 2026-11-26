@@ -389,17 +389,12 @@ h1, h2, h3, p { margin-top: 0; }
 .cart-total strong { font-family: var(--font-display); font-size: 18px; }
 .cart-footer p { margin: 9px 0 13px; color: #828980; font-size: 10px; line-height: 1.6; }
 .checkout-form { display: grid; gap: 7px; margin-top: 16px; }
-.checkout-form label { color: #59645a; font-size: 10px; font-weight: 700; }
-.checkout-form input { width: 100%; height: 38px; padding: 0 10px; border: 1px solid #e1e4dc; border-radius: 6px; outline: 0; background: white; color: var(--ink); font-size: 11px; }
-.checkout-form input:focus { border-color: #9cbe77; box-shadow: 0 0 0 3px rgba(156,190,119,.15); }
-.checkout-button { width: 100%; min-height: 43px; margin-top: 4px; }
 .payment-status { min-height: 15px; margin: 0 0 5px !important; color: #727a70 !important; font-size: 9px !important; }
 .manual-payment-note { margin: 0 0 3px !important; padding: 9px; border-radius: 6px; background: #edf2e7; color: #63705f !important; font-size: 9px !important; line-height: 1.6 !important; }
-.payment-methods { display: flex; flex-wrap: wrap; gap: 6px; }
-.payment-method { padding: 5px 9px; border: 1px solid #e5e8e0; border-radius: 5px; background: #fff; font-size: 9px; font-weight: 700; }
-.payment-ovo { color: #4a2d9c; }
-.payment-dana { color: #168bd0; }
-.payment-gopay { color: #0876d1; }
+.dana-qr-details { padding: 9px; border: 1px solid var(--line); border-radius: 7px; background: white; }
+.dana-qr-details summary { color: #168bd0; font-size: 10px; font-weight: 700; cursor: pointer; }
+.dana-qr-link { display: block; width: fit-content; max-width: 100%; margin: 4px auto; }
+.dana-qr { display: block; width: min(180px, 100%); height: auto; border: 5px solid white; border-radius: 9px; box-shadow: 0 2px 12px rgba(16,25,18,.12); }
 .copy-order { width: 100%; min-height: 44px; }
 .product-dialog { width: min(540px, calc(100% - 32px)); max-height: 90vh; overflow: auto; padding: 20px; border: 0; border-radius: 13px; background: var(--paper); box-shadow: 0 25px 80px rgba(16,25,18,.24); }
 .product-dialog::backdrop { background: rgba(23,31,26,.52); backdrop-filter: blur(3px); }
