@@ -1,0 +1,13 @@
+{
+  "name": "zorosite",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ZoroSite marketplace with manual Trakteer order flow",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
